@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenor Crest Withdrawal Management Dashboard</title>
+<style>
+:root{--navy:#14233b;--blue:#2457d6;--bg:#f3f6fb;--line:#e4e9f2;--muted:#68758b;--green:#16865b;--orange:#b96b13}
+*{box-sizing:border-box;font-family:Tahoma,Geneva,sans-serif}body{margin:0;font-family:Tahoma,Geneva,sans-serif;background:var(--bg);color:#17243a}
+header{position:relative;background:#f8faff;color:#17243a;padding:17px 3.4%;min-height:80px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e6edf6;box-shadow:0 4px 16px #17345c08}
+header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#78869a;font-size:11px;letter-spacing:.3px}
+.brand{min-width:230px}.brand-title{font-size:27px;font-weight:850;letter-spacing:.4px;color:#245da5;line-height:1}.brand-title span{color:#20b981;font-weight:500}.brand p{margin:6px 0 0;color:#20a885;font-size:9px;font-weight:800;letter-spacing:1.05px}.header-identity{display:flex;align-items:center;gap:10px;min-width:210px;justify-content:flex-end}.identity-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e6f5f4;color:#168f91;font-size:20px;font-weight:800}.header-identity strong,.header-identity small{display:block}.header-identity strong{color:#245da5;font-size:13px;letter-spacing:.45px}.header-identity small{margin-top:3px;color:#20a885;font-size:9px;font-weight:800;letter-spacing:.6px}
+nav{display:flex;align-items:center;gap:4px;padding:5px;background:#259f94;border-radius:999px;box-shadow:0 5px 14px #168f8429}button,.button-label{border:0;border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;background:#e8edf7;color:#1a2a45}.button-label{display:inline-block;font-size:13px}
+nav button{display:flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid transparent;border-radius:999px;background:transparent;color:#eafffb;font-size:12px;font-weight:750;white-space:nowrap;transition:background .18s ease,color .18s ease,box-shadow .18s ease}nav button span{font-size:15px;line-height:1}nav button.primary{background:#fff;color:#167e7b;box-shadow:0 2px 7px #164c4830}nav button.dark{background:transparent;color:#eafffb}nav button:hover{background:#ffffffd9;color:#167e7b}header nav button:focus-visible{outline:3px solid #b4eee6;outline-offset:2px}
+@media(max-width:760px){header{justify-content:center;padding:15px 4%}.brand{min-width:0;flex:1}.header-identity{display:flex;min-width:100%;justify-content:center}}
+@media(max-width:520px){header{gap:12px}.brand{flex-basis:100%;text-align:center}.brand-title{font-size:24px}nav{width:100%;justify-content:center}nav button{flex:1;justify-content:center;padding:9px 10px}}
+button.primary{background:var(--blue);color:#fff}button.dark{background:#233754;color:white}button.danger{background:#fff0f0;color:#b42318}button.small{padding:7px 10px;font-size:12px}
+main{max-width:1280px;margin:28px auto;padding:0 22px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar h2{margin:0;font-size:23px}.toolbar input{max-width:300px}
+input,select{width:100%;padding:12px 14px;border:1px solid #d5deeb;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfcff);font:inherit;color:#18263d;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+input:hover,select:hover{border-color:#b7c5dc}
+input:focus,select:focus{outline:none;border-color:#5680f5;box-shadow:0 0 0 4px #2457d61a;background:#fff}
+input::placeholder{color:#9aa6b8}
+input[type=file]{padding:9px;background:#f8faff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat,.panel,.client{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #15274708}
+.stat{position:relative;overflow:hidden;min-height:142px;padding:19px 20px;border:1px solid #e2e8f1;border-radius:16px;box-shadow:0 7px 20px #1527470b;transition:transform .18s ease,box-shadow .18s ease}
+.stat:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--stat-accent,#2457d6)}
+.stat:hover{transform:translateY(-3px);box-shadow:0 12px 26px #15274714}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat span{font-size:12px;color:var(--muted)}.stat-top>span:first-child{color:var(--stat-accent);font-size:13px;font-weight:850;line-height:1.4;text-transform:uppercase}
+.stat-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:var(--stat-tint,#edf2ff);color:var(--stat-accent,#2457d6);font-size:18px;font-weight:800}
+.stat strong{display:block;font-size:30px;line-height:1;margin-top:15px;color:#17243a;letter-spacing:-.7px}
+.stat:nth-child(1){--stat-accent:#16865b;--stat-tint:#e9f8f1}
+.stat:nth-child(2){--stat-accent:#bd7412;--stat-tint:#fff5e8}
+.stat:nth-child(3){--stat-accent:#2457d6;--stat-tint:#edf2ff}
+.stat:nth-child(4){--stat-accent:#7a4acb;--stat-tint:#f3edff}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.client{position:relative;padding:0;overflow:hidden;background:linear-gradient(145deg,#fff 0%,#fbfcff 100%);border:1px solid #e1e8f3;border-radius:18px;box-shadow:0 8px 24px #17345c0b;transition:transform .2s ease,box-shadow .2s ease}.client:hover{transform:translateY(-3px);box-shadow:0 14px 32px #17345c17}
+.client-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:20px 20px 17px;background:linear-gradient(115deg,#f5f8ff,#fff 70%);border-bottom:1px solid #edf0f6}.client-head:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#5680f5,#2457d6)}.client-head>.avatar{grid-column:1;grid-row:1}.client-head>div[style*="min-width:0"]{grid-column:1/-1;grid-row:2}.client-head>.tag{grid-column:3;grid-row:1;margin-left:0;justify-self:end}.client-head>.country-column{grid-column:2;grid-row:1;justify-self:start;align-self:center}.country-column{display:flex;align-items:center;gap:9px;width:auto;padding:7px 11px;border:1px solid #d8e3f8;border-radius:13px;background:linear-gradient(135deg,#edf3ff,#fff);box-shadow:0 3px 10px #2457d61a;color:#243b63;font-size:12px;font-weight:850;line-height:1.2;text-align:left;overflow-wrap:anywhere}.country-column span{display:block;margin-top:0;font-weight:850}.country-emoji{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:#fff;box-shadow:0 2px 7px #2457d61c;font-size:25px;line-height:1} .country-flag{display:none}
+.avatar{width:58px;height:58px;border:3px solid #fff;border-radius:18px;background:linear-gradient(145deg,#eaf0ff,#dbe6ff);box-shadow:0 3px 12px #2457d622;display:grid;place-items:center;font-size:27px;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}.country-column{width:120px;max-width:100%;flex:none;text-align:center;color:#66758e;font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.country-column span{display:block;margin-top:4px;font-weight:800}.name{font-weight:800;font-size:17px;letter-spacing:-.25px;color:#17243a}.username{font-weight:650;color:#66758e;font-size:13px;margin-top:5px}.reference-line{margin-top:5px;color:#8490a3;font-size:11px;font-weight:650}.reference-line strong{color:#52617a;font-weight:750}.submitted-line{margin-top:5px;color:#52617a;font-size:11px;font-weight:800}.submitted-line strong{font-weight:900;color:#253653}
+.tag{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-left:auto;padding:9px 13px;border:1px solid currentColor;border-radius:999px;font-size:10px;font-weight:850;letter-spacing:.35px;text-transform:uppercase;box-shadow:0 4px 12px #17243a14}.tag:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #ffffffb8}.tag.status-progress{background:linear-gradient(135deg,#fff5e8,#ffe8c5);color:#925000}.tag.status-hold{background:linear-gradient(135deg,#f5f6f8,#e6e9ef);color:#4a566a}.tag.status-review{background:linear-gradient(135deg,#edf2ff,#dce6ff);color:#1d49bd}.tag.status-complete{background:linear-gradient(135deg,#e9f8f1,#d5f1e3);color:#0d6844}.tag.status-payment{background:linear-gradient(135deg,#fff0f0,#ffe0df);color:#a51d17} .tag:not(:has(+ *)){ }
+.details{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:10px;margin:0;padding:16px 20px 4px}
+.detail{min-width:0;padding:11px 12px;border:2px solid #edf0f5;border-radius:11px;background:#fff}.detail label{display:block;color:#78869a;font-size:10px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;margin-bottom:6px}.detail div{font-size:12px;font-weight:750;line-height:1.45;color:#253653;overflow-wrap:anywhere}
+.progress-wrap{margin:13px 20px 18px;padding:17px;background:linear-gradient(145deg,#f8faff,#f2f6ff);border:1px solid #e5ebf6;border-radius:15px}.progress-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px;color:#52617a}.progress-label{font-size:11px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}.progress-count{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #dce5f5;border-radius:20px;background:#fff;color:#243b63;font-size:11px;font-weight:800;white-space:nowrap}.progress-count strong{font-size:12px}.progress-meter{display:flex;align-items:center;gap:10px}.track{height:10px;flex:1;background:#e2e9f4;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#26ae82,#16865b);border-radius:20px;transition:width .3s ease}.progress-percent{min-width:38px;color:#16865b;font-size:12px;font-weight:800;text-align:right}.next-stage{display:flex;align-items:center;gap:10px;margin-top:13px;padding:10px 12px;border:1px solid #e5ebf6;border-radius:11px;background:#fff}.next-stage-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:#eaf1ff;color:#2457d6;font-size:14px;font-weight:800}.next-stage-label{display:block;margin-bottom:3px;color:#8290a5;font-size:9px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}.next-stage-name{color:#243653;font-size:12px;font-weight:750}.completion-summary{display:grid;gap:10px;margin-top:10px;padding:15px;border:2px solid #a9ddc7;border-radius:12px;background:linear-gradient(145deg,#effbf5,#e5f7ee);box-shadow:0 4px 12px #16865b18}.completion-summary div{overflow-wrap:anywhere;color:#243653;font-family:Tahoma,Geneva,sans-serif;font-size:10pt;font-weight:750;line-height:1.5}.completion-summary strong{color:#11754d;font-weight:900}.steps{display:flex;gap:5px;margin-top:14px}.step{height:5px;flex:1;background:#dfe6f1;border-radius:10px}.step.done{background:#20a675}.step.current{background:#2457d6;box-shadow:0 0 0 2px #dce6ff}.stage-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:11px}.stage-chip{padding:5px 7px;border:1px solid #e5eaf2;border-radius:7px;background:#fff;color:#78869a;font-size:9px;font-weight:650;line-height:1.2}.stage-chip.done{display:flex;align-items:center;gap:6px;border-color:#11754d;background:linear-gradient(135deg,#16865b,#0f704b);color:#fff;font-weight:800;box-shadow:0 3px 10px #16865b35}.stage-chip.done:after{content:"COMPLETED";display:inline-block;flex:none;margin-left:auto;padding:3px 6px;border-radius:5px;background:#fff;color:#11754d;font-size:8px;font-weight:900;letter-spacing:.35px}.stage-chip.current{border-color:#cddaff;background:#edf2ff;color:#2457d6;font-weight:800}.stage-chip:not(.done){display:flex;align-items:center;gap:6px;border-color:#e7a33b;background:#fff4dc;color:#754200;font-weight:800}.stage-chip:not(.done):after{content:"PENDING";display:inline-block;flex:none;margin-left:auto;padding:3px 6px;border-radius:5px;background:#a85d00;color:#fff;font-size:8px;font-weight:900;letter-spacing:.35px}.stage-check{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;background:#16865b;color:#fff;font-size:10px;font-weight:900;line-height:1;vertical-align:middle}.next-stage-icon.complete{border-radius:50%;background:#e3f6ed;color:#11754d;box-shadow:inset 0 0 0 1px #b9e5d0}
+@media(max-width:520px){.progress-wrap{padding:13px}.progress-title{margin-bottom:10px}.steps{gap:3px}.stage-chip{font-size:9px}}
+@media(max-width:520px){.client-head{padding:17px 15px}.country-flag{left:76px;top:25px;width:34px;height:34px;font-size:22px}.details{padding:13px 15px 3px;gap:8px}.detail{padding:10px}.progress-wrap{margin:11px 15px 15px}.tag{font-size:9px;padding:6px 8px}.avatar{width:52px;height:52px;border-radius:16px}}
+.admin-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:20px}.panel h3{margin:0 0 16px;font-size:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;font-weight:700;color:#536178;margin-bottom:6px}.field.full{grid-column:1/-1}
+.preview{width:64px;height:64px;border-radius:50%;background:#edf1f7;display:grid;place-items:center;overflow:hidden;margin-top:9px}.preview img{width:100%;height:100%;object-fit:cover}
+.client-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.client-row:last-child{border:0}.client-row .avatar{width:40px;height:40px}.client-row .grow{flex:1;min-width:0}.client-row strong{font-size:13px}.client-row small{display:block;color:var(--muted);margin-top:3px}
+.stage-editor{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stage-editor input{font-size:13px}.workflow-checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.workflow-option{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#253653;font-size:12px;font-weight:650}.workflow-option input{width:auto;flex:none;margin:0}@media(max-width:520px){.workflow-checklist{grid-template-columns:1fr}}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.notice{background:#fff8e8;border:1px solid #f2dfb7;color:#805515;padding:12px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:15px}
+.empty{background:#fff;border:1px dashed #cbd4e2;padding:35px;text-align:center;border-radius:12px;color:var(--muted)}
+body.payment-mode{background:#191923;color:#f0eff7}body.payment-mode header{background:#191923;color:#f0eff7;border-color:#292936;box-shadow:none}body.payment-mode header p{color:#aeb0c2}body.payment-mode .brand-title{color:#f2f0fa}body.payment-mode .header-identity strong{color:#f2f0fa}
+#paymentRequestsPage{color:#f0eff7}.payment-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:38px}.payment-heading h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,50px);font-style:italic;letter-spacing:-1.5px}.payment-heading p{margin:9px 0 0;color:#b7b7c9;font-size:17px}.request-button{padding:16px 25px;border-radius:999px;background:#f7f6fa;color:#171722;font-size:15px;font-weight:800;white-space:nowrap}.refund-note{margin-bottom:0;padding:19px 20px;border:1px solid #376c5c;border-radius:14px;background:#1c342e;color:#b9f1dc;text-align:center;font-size:16px}.payment-panel{overflow:hidden;border:1px solid #383847;border-radius:19px;background:#252532}.payment-filters{position:relative;padding:19px 34px;border-bottom:1px solid #383847}.filter-button{padding:12px 19px;border-radius:999px;background:#f7f6fa;color:#191923;font-size:14px}.filter-count{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:10px;border-radius:50%;background:#24c897;color:#12392f;font-size:12px}.filter-options{display:flex;gap:10px;align-items:center;margin-top:14px}.filter-options input{max-width:300px}.payment-tabs{display:flex;gap:50px;padding:0 36px;border-bottom:1px solid #383847}.payment-tab{padding:20px 0 17px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#aaa9ba;font-size:15px}.payment-tab.active{border-color:#28d5a1;color:#28d5a1}.payment-table-wrap{max-height:52vh;overflow:auto}.payment-table{width:100%;border-collapse:collapse;text-align:left}.payment-table th{position:sticky;top:0;z-index:1;padding:21px 36px;border-bottom:1px solid #383847;background:#252532;color:#bdbcc9;font-size:12px;font-weight:800;text-transform:uppercase}.payment-table td{padding:16px 36px;border-bottom:1px solid #383847;color:#e5e3ed;font-size:15px}.payment-table th:nth-child(1){width:24%}.payment-table th:nth-child(2){width:47%}.payment-table th:nth-child(3){width:14%}.payment-status{display:inline-block;padding:7px 13px;border-radius:6px;background:#d8d7df;color:#3a3945;font-size:12px;font-weight:800}.payment-status.deposited{background:#c9f4e3;color:#126547}.payment-empty{padding:34px!important;color:#bdbcc9!important;text-align:center}.payment-dialog{width:min(480px,calc(100% - 30px));padding:25px;border:1px solid #414152;border-radius:17px;background:#252532;color:#f0eff7;box-shadow:0 20px 70px #0008}.payment-dialog::backdrop{background:#090910b8}.payment-dialog h3{margin:0 0 20px;font-size:21px}.payment-dialog .field{margin-bottom:14px}.payment-dialog .field label{display:block;margin-bottom:6px;color:#c5c4d0;font-size:13px}.payment-dialog input,.payment-dialog select{border-color:#454556;background:#191923;color:#f0eff7}.payment-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.payment-dialog-actions button{padding:10px 16px}.payment-dialog .primary{background:#24c897;color:#12392f}
+body.withdrawal-mode{background:#191923;color:#f0eff7}body.withdrawal-mode header{background:#191923;color:#f0eff7;border-color:#292936;box-shadow:none}body.withdrawal-mode header p{color:#aeb0c2}body.withdrawal-mode .brand-title{color:#f2f0fa}body.withdrawal-mode .header-identity strong{color:#f2f0fa}body.withdrawal-mode .dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}body.withdrawal-mode .dashboard-heading h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,50px);font-style:italic;letter-spacing:-1.5px;color:#f0eff7}body.withdrawal-mode .dashboard-heading p{margin:9px 0 0;color:#b7b7c9;font-size:17px}body.withdrawal-mode .dashboard-heading input{max-width:320px;border-color:#454556;background:#252532;color:#f0eff7}body.withdrawal-mode .dashboard-heading input::placeholder{color:#aaa9ba}body.withdrawal-mode .dashboard-heading input:focus{border-color:#24c897;box-shadow:0 0 0 4px #24c89726}body.withdrawal-mode .stat,body.withdrawal-mode .client{border:1px solid #383847;background:#252532;box-shadow:0 8px 24px #0002;color:#f0eff7}body.withdrawal-mode .stat:hover,body.withdrawal-mode .client:hover{box-shadow:0 14px 32px #0005}body.withdrawal-mode .stat strong{color:#f0eff7}body.withdrawal-mode .stat span{color:#bdbcc9}body.withdrawal-mode .stat-top>span:first-child{color:var(--stat-accent)}body.withdrawal-mode .stat-icon{background:#30303e}body.withdrawal-mode .client-head{background:linear-gradient(115deg,#292936,#252532 75%);border-color:#383847}body.withdrawal-mode .name,body.withdrawal-mode .detail div,body.withdrawal-mode .next-stage-name,body.withdrawal-mode .completion-summary div{color:#f0eff7}body.withdrawal-mode .username,body.withdrawal-mode .reference-line,body.withdrawal-mode .submitted-line{color:#b7b7c9}body.withdrawal-mode .reference-line strong,body.withdrawal-mode .submitted-line strong{color:#e5e3ed}body.withdrawal-mode .country-column{border-color:#454556;background:#30303e;color:#e5e3ed}body.withdrawal-mode .country-emoji{background:#252532}body.withdrawal-mode .detail{border-color:#383847;background:#252532}body.withdrawal-mode .detail label,body.withdrawal-mode .progress-title,body.withdrawal-mode .next-stage-label{color:#b7b7c9}body.withdrawal-mode .progress-wrap{border-color:#383847;background:linear-gradient(145deg,#292936,#22222e)}body.withdrawal-mode .progress-count,body.withdrawal-mode .next-stage{border-color:#454556;background:#252532;color:#e5e3ed}body.withdrawal-mode .track{background:#414151}body.withdrawal-mode .stage-chip{border-color:#454556;background:#30303e;color:#c5c4d0}body.withdrawal-mode .stage-chip.done{border-color:#177b59;background:linear-gradient(135deg,#16865b,#0f704b);color:#fff}body.withdrawal-mode .stage-chip.current{border-color:#24c897;background:#1c342e;color:#b9f1dc}body.withdrawal-mode .stage-chip:not(.done){border-color:#a85d00;background:#3a2c1d;color:#ffe2b0}body.withdrawal-mode .stage-chip:not(.done):after{background:#a85d00;color:#fff}body.withdrawal-mode .completion-summary{border-color:#376c5c;background:linear-gradient(145deg,#1c342e,#203a33)}body.withdrawal-mode .completion-summary strong{color:#6be0b7}body.withdrawal-mode .empty{border-color:#454556;background:#252532;color:#bdbcc9}@media(max-width:650px){body.withdrawal-mode .dashboard-heading{align-items:flex-start;flex-direction:column;margin-bottom:25px}body.withdrawal-mode .dashboard-heading p{font-size:14px}body.withdrawal-mode .dashboard-heading input{max-width:none}.payment-heading{align-items:flex-start;flex-direction:column;margin-bottom:25px}.payment-heading p{font-size:14px}.refund-note{font-size:13px}.payment-filters{padding:15px}.payment-tabs{gap:28px;padding:0 18px}.payment-table{min-width:700px}.payment-table th,.payment-table td{padding:15px 20px}.payment-table-wrap{max-height:58vh}}
+@media(max-width:850px){.cards,.admin-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:0 13px}.details,.form-grid,.stage-editor{grid-template-columns:1fr}.stats{gap:9px}.stat{min-height:126px;padding:14px}.stat strong{font-size:24px}.stat-icon{width:32px;height:32px;border-radius:10px;font-size:16px}}
+</style>
+</head>
+<body class="withdrawal-mode">
+<header>
+ <div class="brand"><div class="brand-title">TENOR <span>CREST</span></div><p>WITHDRAWAL MANAGEMENT DASHBOARD</p></div>
+ <nav aria-label="Main navigation"><button id="dashboardTab" class="primary" onclick="showPage('dashboard')"><span aria-hidden="true">▦</span>Dashboard</button><button id="paymentRequestsTab" class="dark" onclick="showPage('payments')"><span aria-hidden="true">↗</span>Payment Requests</button></nav>
+ <div class="header-identity"><span class="identity-mark" aria-hidden="true">↗</span><div><strong>Tiffany AGENT 14</strong><small>TRANSACTION MANAGEMENT DATABASE</small></div></div>
+</header>
+<main>
+<section id="dashboardPage">
+ <div class="dashboard-heading"><div><h2>Client Withdrawals</h2></div><input id="search" aria-label="Search withdrawals" placeholder="Search name, username or country…" oninput="renderDashboard()"></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top"><span class="stat-label">Total clients<br>Oct – Dec 2026</span><span class="stat-icon" aria-hidden="true">♙</span></div><strong id="totalCount">437</strong></div>
+  <div class="stat"><div class="stat-top"><span>In progress</span><span class="stat-icon" aria-hidden="true">◷</span></div><strong id="progressCount">23</strong></div>
+  <div class="stat"><div class="stat-top"><span>Completed withdrawal<br>/ transferred</span><span class="stat-icon" aria-hidden="true">✓</span></div><strong id="completeCount">414</strong></div>
+  <div class="stat"><div class="stat-top"><span>Client Withdrawals Workflow stages</span><span class="stat-icon" aria-hidden="true">▤</span></div><strong id="stageCount">3286</strong></div>
+ </div>
+ <div id="clientCards" class="cards"></div>
+</section>
+<section id="paymentRequestsPage" class="hidden" aria-labelledby="paymentRequestsTitle">
+ <div class="payment-heading"><div><h2 id="paymentRequestsTitle">Payment Requests</h2><p>FDIC deposit insurance protects eligible deposits at insured banks. Coverage limits and eligibility rules apply.</p></div></div>
+ <div class="refund-note">Refund policy: Payments are refunded to the original sender after 15 working days.</div>
+ <section class="payment-panel" aria-label="Payment requests">
+  <div class="payment-filters"><button class="filter-button" onclick="togglePaymentFilters()"><span aria-hidden="true">☰</span> &nbsp;Add a filter <span id="paymentFilterCount" class="filter-count">0</span></button><div id="paymentFilterOptions" class="filter-options hidden"><input id="paymentSearch" placeholder="Filter by sender or address…" oninput="renderPaymentRequests()"></div></div>
+  <div class="payment-tabs" role="tablist" aria-label="Payment request status"><button class="payment-tab active" data-payment-tab="All" onclick="setPaymentTab('All')">All (<span id="allPaymentCount">0</span>)</button><button class="payment-tab" data-payment-tab="Pending" onclick="setPaymentTab('Pending')">Pending</button><button class="payment-tab" data-payment-tab="Deposited" onclick="setPaymentTab('Deposited')">Deposited</button></div>
+  <div class="payment-table-wrap"><table class="payment-table"><thead><tr><th>Sender</th><th>Address</th><th>13.7% of requested amount</th><th>Status</th></tr></thead><tbody id="paymentRequestRows"></tbody></table></div>
+ </section>
+</section>
+<dialog id="paymentRequestDialog" class="payment-dialog"><form onsubmit="createPaymentRequest(event)"><h3>Request a payment</h3><div class="field"><label for="paymentClient">Client</label><select id="paymentClient" required></select></div><div class="field"><label for="paymentAmount">Amount</label><input id="paymentAmount" required placeholder="e.g. $1,250"></div><div class="field"><label for="paymentAddress">Address</label><input id="paymentAddress" required placeholder="Payment or wallet address"></div><div class="payment-dialog-actions"><button type="button" onclick="document.getElementById('paymentRequestDialog').close()">Cancel</button><button type="submit" class="primary">Create request</button></div></form></dialog>
+<section id="adminPage" class="hidden">
+ <div id="adminLoginPanel" class="panel"><h3>Admin sign-in</h3><form onsubmit="adminLogin(event)"><div class="field"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><button class="primary" type="submit" style="margin-top:12px">Sign in</button></form></div>
+ <div id="adminControls" class="hidden">
+ <div class="toolbar"><h2>Admin Control Panel</h2><div><button class="request-button" onclick="openPaymentRequestForm()"><span aria-hidden="true">＋</span> &nbsp;Request Payment</button> <button onclick="saveSharedData()">Save to shared database</button> <button onclick="exportData()">Export backup</button> <label for="backupFile" class="button-label">Restore backup</label><input id="backupFile" type="file" accept=".json,application/json" onchange="importBackup(event)" style="display:none"> <button class="danger" onclick="clearClients()">Delete all clients</button> <button onclick="adminLogout()">Sign out</button></div></div>
+ <p id="storageStatus" class="notice hidden" role="status" aria-live="polite"></p>
+ <p class="notice">Public dashboard access is enabled. Client details and wallet addresses saved here are visible to anyone visiting this site.</p>
+ <div class="admin-layout">
+  <div class="panel">
+   <h3 id="formTitle">Add a client</h3>
+   <form id="clientForm" onsubmit="saveClient(event)">
+    <input type="hidden" id="editIndex" value="-1">
+    <div class="form-grid">
+     <div class="field"><label>Full name</label><input id="fullName" required></div>
+     <div class="field"><label>Username</label><input id="username" required></div>
+     <div class="field"><label>Country</label><input id="country" required></div>
+     <div class="field"><label>Country flag (emoji)</label><input id="flag" placeholder="🇳🇬"></div>
+     <div class="field"><label>Gender</label><select id="gender"><option value="male">Male</option><option value="female">Female</option></select></div>
+     <div class="field"><label>Profile status</label><select id="profileStatus"><option>In progress</option><option>On hold</option><option>Needs review</option><option>Payment required</option><option>Completed</option></select></div>
+     <div class="field"><label>Transfer status</label><select id="transferStatus"><option>Pending confirmation</option><option>Successful</option></select></div>
+     <div class="field"><label>Approval requested date/time</label><input id="dateTime" type="datetime-local" required></div>
+     <div class="field full"><label>Wallet address</label><input id="wallet" required></div>
+     <div class="field"><label>Amount requested</label><input id="amountRequested" type="text" placeholder="Enter amount"></div>
+      <div class="field"><label>Transaction reference</label><input id="reference"></div>
+     <div class="field full"><label>Completed workflow stages — select any stages completed</label><div id="workflowChecklist" class="workflow-checklist"></div></div>
+     <div class="field full"><label>Client profile image — admin upload only</label><input id="profileImage" type="file" accept="image/*" onchange="previewAdminImage(event)"><div class="preview" id="imagePreview">No image</div><p class="muted">Only this admin form can upload or change the profile image. The dashboard displays the saved image without upload controls.</p></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:17px"><button class="primary" type="submit">Save client</button><button type="button" onclick="resetForm()">Clear form</button></div>
+   </form>
+  </div>
+  <div class="panel">
+   <h3>Manage client profiles</h3><div id="adminClientList"></div>
+  </div>
+  <div class="panel" style="grid-column:1/-1">
+   <h3>Edit workflow stage names</h3><p class="muted">The dashboard uses these 11 stages in the displayed order.</p>
+   <div class="stage-editor" id="stageEditor"></div>
+   <div style="display:flex;gap:8px;margin-top:14px"><button class="primary" onclick="saveStages()">Save stage names</button><button onclick="resetStages()">Restore defaults</button></div>
+  </div>
+ </div>
+ <div class="notice"><strong>Access note:</strong> Admin changes require sign-in, but dashboard reads are public and include wallet addresses. Do not store confidential client data here unless public reads are also protected. Workflow progress is for tracking only; it must not authorize or execute a withdrawal.</div>
+ </div>
+</section>
+</main>
+<script>
+const defaultStages=['INITIAL → INVESTMENT DEPOSIT','CAPITAL → CONTRIBUTION','NET → CAPITAL REQUIREMENT','TAX → VERIFICATION','SURETY BOND','SIPC → ASSESSMENT SETTLEMENT','CUSTOMER RESERVE REQUIREMENT','CUSTODIAL → MARGIN DEPOSIT','MEGA PLAN ACTIVATION','FDIC → DEPOSIT INSURANCE','CFO → AUTHORIZATION'];
+const sampleNames=['Aiden Brooks','Mason Carter','Ethan Parker','Liam Bennett','Noah Mitchell','Lucas Turner','Oliver Hayes','James Cooper','Elijah Reed','Benjamin Foster','Henry Morgan','Alexander Price','Amelia Scott','Olivia Ward','Sophia Brooks','Isabella Gray','Mia James','Charlotte Bell','Ava Collins','Harper Lewis','Evelyn Young','Abigail King','Ella Wright'];
+const sampleCountries=[['Nigeria','🇳🇬'],['United States','🇺🇸'],['United Kingdom','🇬🇧'],['Canada','🇨🇦'],['Australia','🇦🇺']];
+const legacyStages=['Confirmation','Validation','Clearance','TAX-Verification','Release','Settlement','Processing','Analyzing','Investigating','Final Processing','Authorization'];
+let stages=JSON.parse(localStorage.getItem('withdrawal_stages')||'null')||[...defaultStages];
+if(stages.length===legacyStages.length&&stages.every((stage,i)=>stage===legacyStages[i]||(i===3&&stage==='Verification'))){stages=[...defaultStages];localStorage.setItem('withdrawal_stages',JSON.stringify(stages));}
+let clients=JSON.parse(localStorage.getItem('withdrawal_clients')||'null');
+let hasBrowserClients=Array.isArray(clients);
+if(!clients){clients=sampleNames.map((n,i)=>[n,'@'+n.toLowerCase().replaceAll(' ',''),sampleCountries[i%sampleCountries.length][0],sampleCountries[i%sampleCountries.length][1],`2026-12-0${(i%4)+1}T${String(9+i%10).padStart(2,'0')}:30`,'Sample wallet address '+String(i+1).padStart(2,'0'),i%8,i%2?'female':'male','',`WD-${2026000+i+1}`]);}
+let pendingImage='';
+let isAdminAuthenticated=false;
+const storageDbName='withdrawal-dashboard-storage';
+function openStorageDb(){return new Promise((resolve,reject)=>{const request=indexedDB.open(storageDbName,1);request.onupgradeneeded=()=>request.result.createObjectStore('backups');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+async function storeInIndexedDb(data){const db=await openStorageDb();return new Promise((resolve,reject)=>{const tx=db.transaction('backups','readwrite');tx.objectStore('backups').put(data,'withdrawal_data');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};tx.onabort=()=>{db.close();reject(tx.error);};});}
+async function readFromIndexedDb(){const db=await openStorageDb();return new Promise((resolve,reject)=>{const tx=db.transaction('backups','readonly');const request=tx.objectStore('backups').get('withdrawal_data');request.onsuccess=()=>resolve(request.result||null);request.onerror=()=>reject(request.error);tx.oncomplete=()=>db.close();});}
+async function clearIndexedDb(){const db=await openStorageDb();return new Promise((resolve,reject)=>{const tx=db.transaction('backups','readwrite');tx.objectStore('backups').delete('withdrawal_data');tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}
+async function cacheLocal(){const data={clients,stages};try{localStorage.setItem('withdrawal_clients',JSON.stringify(clients));localStorage.setItem('withdrawal_stages',JSON.stringify(stages));await clearIndexedDb();}catch(localError){await storeInIndexedDb(data);}}
+async function persist(){
+ if(!isAdminAuthenticated)throw new Error('Admin sign-in required.');
+ const response=await fetch('/api/backup',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({clients,stages})});
+ const result=await response.json().catch(()=>({}));
+ if(response.status===401){isAdminAuthenticated=false;renderAdmin();}
+ if(!response.ok)throw new Error(result.error||'Could not save to the shared database.');
+ try{await cacheLocal();}catch(error){console.warn('Shared data saved, but the local browser cache could not be updated.',error);}
+}
+function validateBackup(backup){const restoredStages=backup?.stages===undefined?[...defaultStages]:backup.stages;if(!backup||!Array.isArray(backup.clients)||backup.clients.some(client=>!Array.isArray(client))||!Array.isArray(restoredStages)||!restoredStages.length||restoredStages.some(stage=>typeof stage!=='string'||!stage.trim()))throw new Error('Invalid dashboard backup format');return{clients:backup.clients,stages:restoredStages};}
+async function loadDeploymentBackup(){const response=await fetch('./withdrawal-dashboard-backup.json');if(response.status===404)return null;if(!response.ok)throw new Error(`Backup request failed with status ${response.status}`);return validateBackup(await response.json());}
+function setStorageStatus(message){const status=document.getElementById('storageStatus');status.textContent=message;status.classList.toggle('hidden',!message);}
+async function initializeStorage(){
+ try{const response=await fetch('/api/auth',{credentials:'same-origin'});if(response.ok)isAdminAuthenticated=Boolean((await response.json()).authenticated);}
+ catch(error){console.error('Could not check the admin session.',error);}
+ if(!hasBrowserClients){
+  try{const saved=await readFromIndexedDb();if(saved&&Array.isArray(saved.clients)&&Array.isArray(saved.stages)){clients=saved.clients;stages=saved.stages;hasBrowserClients=true;}}
+  catch(error){console.warn('Could not access the previous browser backup.',error);}
+ }
+ try{
+  const response=await fetch('/api/backup');
+  if(!response.ok)throw new Error(`Shared database returned status ${response.status}`);
+  const payload=await response.json();
+  if(payload.result){const backup=validateBackup(payload.result);clients=backup.clients;stages=backup.stages;try{await cacheLocal();}catch(cacheError){console.warn('Could not update the local browser cache.',cacheError);}setStorageStatus('Loaded the shared database.');}
+  else if(!hasBrowserClients){
+   const backup=await loadDeploymentBackup();
+   if(backup){clients=backup.clients;stages=backup.stages;setStorageStatus('Loaded the deployed backup. Sign in and save to publish it to the shared database.');}
+   else setStorageStatus('No shared backup or deployment backup exists. Demo data is being shown; sign in to save it to the shared database.');
+  }else setStorageStatus('No shared backup exists. This browser has local data; sign in to publish it to the shared database.');
+ }catch(error){console.error('Could not load the shared backup.',error);setStorageStatus('Could not load the shared database. Browser-local data is shown; check the Vercel API and Upstash environment settings.');}
+ if(location.hash==='#admin')showPage('admin');else renderDashboard();
+}
+function showPage(page){document.getElementById('dashboardPage').classList.toggle('hidden',page!=='dashboard');document.getElementById('paymentRequestsPage').classList.toggle('hidden',page!=='payments');document.getElementById('adminPage').classList.toggle('hidden',page!=='admin');document.getElementById('dashboardTab').className=page==='dashboard'?'primary':'dark';document.getElementById('paymentRequestsTab').className=page==='payments'?'primary':'dark';document.body.classList.toggle('payment-mode',page==='payments');document.body.classList.toggle('withdrawal-mode',page==='dashboard');if(page==='admin')renderAdmin();else if(page==='payments')renderPaymentRequests();else renderDashboard();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function initials(name){return String(name||'?').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();}
+function formatUsername(value){return 'ID: '+String(value??'').replace(/^@/,'');}
+function avatar(c){return c[8]?`<div class="avatar"><img src="${esc(c[8])}" alt="Admin-uploaded profile image"></div>`:`<div class="avatar">👤</div>`;}
+function renderDashboard(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const shown=clients.map((c,i)=>({c,i})).filter(({c})=>[c[0],c[1],c[2]].join(' ').toLowerCase().includes(q));
+ document.getElementById('totalCount').textContent=437;
+ document.getElementById('progressCount').textContent=clients.filter(c=>(+c[6]||0)<stages.length).length;
+ document.getElementById('completeCount').textContent=414;
+ document.getElementById('stageCount').textContent=3286;
+ document.getElementById('clientCards').innerHTML=shown.length?shown.map(({c,i})=>{
+ const completed=completedStages(c),p=completed.size,nextStageIndex=stages.findIndex((_,j)=>!completed.has(j)),done=nextStageIndex===-1;
+ const status=c[11]|| (done?'Completed':'In progress');
+ const statusClass={'In progress':'status-progress','On hold':'status-hold','Needs review':'status-review','Payment required':'status-payment','Completed':'status-complete'}[status]||'status-progress';
+ return `<article class="client"><div class="client-head">${avatar(c)}<div class="country-column" title="${esc(c[2]||'Country')}"><span class="country-emoji" aria-label="${esc(c[2]||'Country')} flag">${esc(c[3]||'🌐')}</span><span>${esc(c[2]||'Country')}</span></div><div style="min-width:0;flex:1"><div class="name">${esc(c[0])}</div><div class="username">${esc(formatUsername(c[1]))}</div><div class="submitted-line">Withdrawal submitted: <strong>${esc((c[4]||'').replace('T',' '))}</strong></div><div class="reference-line">Reference: <strong>${esc(c[9]||'—')}</strong></div></div><span class="tag ${statusClass}">${esc(status)}</span></div>
+ <div class="details"><div class="detail"><label>Amount requested</label><div>${c[10]!==undefined&&c[10]!==''?esc(c[10]):'—'}</div></div><div class="detail"><label>Wallet address</label><div>${esc(c[5])}</div></div></div>
+ <div class="progress-wrap"><div class="progress-title"><span class="progress-label">WITHDRAWAL REQUEST PROGRESS</span><span class="progress-count"><strong>${p}</strong> / ${stages.length} stages</span></div><div class="progress-meter"><div class="track"><div class="fill" style="width:${p/stages.length*100}%"></div></div><span class="progress-percent">${Math.round(p/stages.length*100)}%</span></div><div class="next-stage"><span class="next-stage-icon ${done?'complete':''}">${done?'✓':'→'}</span><div><span class="next-stage-label">${done?'Workflow status':'Next stage'}</span><span class="next-stage-name">${esc(done?'All stages completed':stages[nextStageIndex])}</span></div></div>${done?`<div class="completion-summary"><div><strong>Amount:</strong> ${c[10]!==undefined&&c[10]!==''?esc(c[10]):'—'}</div><div><strong>Wallet address:</strong> ${esc(c[5]||'—')}</div><div><strong>Transfer status:</strong> ${esc(c[12]||'Pending confirmation')}</div></div>`:''}<div class="steps">${stages.map((s,j)=>`<span class="step ${completed.has(j)?'done':j===nextStageIndex?'current':''}" title="${esc(s)}"></span>`).join('')}</div><div class="stage-names">${stages.map((s,j)=>`<span class="stage-chip ${completed.has(j)?'done':j===nextStageIndex?'current':''}">${j+1}. ${esc(s)}${completed.has(j)?' <span class="stage-check" aria-label="completed">✓</span>':''}</span>`).join('')}</div></div></article>`;
+ }).join(''):'<div class="empty">No matching client profiles found.</div>';
+}
+async function adminLogin(event){
+ event.preventDefault();
+ try{
+  const response=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('adminPassword').value})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'Admin sign-in failed.');
+  isAdminAuthenticated=true;document.getElementById('adminPassword').value='';renderAdmin();
+  setStorageStatus('Signed in. Save to shared database to publish this browser’s current data if no shared backup exists.');
+ }catch(error){alert(error.message||'Admin sign-in failed.');}
+}
+async function adminLogout(){
+ try{
+  const response=await fetch('/api/auth',{method:'DELETE',credentials:'same-origin'});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'Could not sign out.');
+  isAdminAuthenticated=false;renderAdmin();
+ }catch(error){alert(error.message||'Could not sign out.');}
+}
+async function saveSharedData(){
+ try{await persist();setStorageStatus('Saved successfully to the shared database.');}
+ catch(error){alert(error.message||'Could not save to the shared database.');}
+}
+function renderAdmin(){
+ document.getElementById('adminLoginPanel').classList.toggle('hidden',isAdminAuthenticated);
+ document.getElementById('adminControls').classList.toggle('hidden',!isAdminAuthenticated);
+ if(!isAdminAuthenticated)return;
+ document.getElementById('adminClientList').innerHTML=clients.length?clients.map((c,i)=>`<div class="client-row">${avatar(c)}<div class="grow"><strong>${esc(c[0])}</strong><small>${esc(formatUsername(c[1]))} · ${esc(c[2])}</small></div><button class="small" onclick="editClient(${i})">Edit</button><button class="small danger" onclick="deleteClient(${i})">Delete</button></div>`).join(''):'<p class="muted">No client records.</p>';
+ document.getElementById('stageEditor').innerHTML=stages.map((s,i)=>`<div class="field"><label>Stage ${i+1}</label><input data-stage="${i}" value="${esc(s)}"></div>`).join('');
+ document.getElementById('workflowChecklist').innerHTML=stages.map((s,i)=>`<label class="workflow-option"><input type="checkbox" data-workflow-stage value="${i}">${i+1}. ${esc(s)}</label>`).join('');
+}
+async function commitChanges(previousClients,previousStages){
+ try{await persist();return true;}
+ catch(error){clients=previousClients;stages=previousStages;renderAdmin();renderDashboard();alert(error.message||'Could not save changes to the shared database.');return false;}
+}
+function completedStages(c){if(Array.isArray(c[13]))return new Set(c[13].filter(i=>Number.isInteger(i)&&i>=0&&i<stages.length));return new Set(Array.from({length:Math.min(Math.max(0,+c[6]||0),stages.length)},(_,i)=>i));}
+function setWorkflowSelection(selected){document.querySelectorAll('[data-workflow-stage]').forEach(input=>input.checked=selected.has(+input.value));}
+function previewAdminImage(e){const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return;}const r=new FileReader();r.onload=()=>{pendingImage=r.result;document.getElementById('imagePreview').innerHTML=`<img src="${pendingImage}" alt="Image preview">`;};r.readAsDataURL(f);}
+function resetForm(){document.getElementById('clientForm').reset();document.getElementById('editIndex').value='-1';document.getElementById('formTitle').textContent='Add a client';document.getElementById('imagePreview').textContent='No image';pendingImage='';}
+async function saveClient(e){
+ e.preventDefault();const idx=+document.getElementById('editIndex').value,old=idx>=0?clients[idx]:[];
+ const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];
+ const selected=[...document.querySelectorAll('[data-workflow-stage]:checked')].map(input=>+input.value);
+ const c=[document.getElementById('fullName').value.trim(),document.getElementById('username').value.trim(),document.getElementById('country').value.trim(),document.getElementById('flag').value.trim(),document.getElementById('dateTime').value,document.getElementById('wallet').value.trim(),selected.length,document.getElementById('gender').value,pendingImage||old[8]||'',document.getElementById('reference').value.trim(),document.getElementById('amountRequested').value.trim(),document.getElementById('profileStatus').value,document.getElementById('transferStatus').value,selected];
+ if(idx>=0)clients[idx]=c;else clients.push(c);if(!await commitChanges(previousClients,previousStages))return;resetForm();renderAdmin();renderDashboard();
+}
+function editClient(i){const c=clients[i];document.getElementById('editIndex').value=i;document.getElementById('formTitle').textContent='Edit client profile';['fullName','username','country','flag','dateTime','wallet'].forEach((id,j)=>document.getElementById(id).value=c[j]||'');document.getElementById('gender').value=c[7]||'male';document.getElementById('profileStatus').value=c[11]||( (+c[6]||0)>=stages.length?'Completed':'In progress');document.getElementById('transferStatus').value=c[12]||'Pending confirmation';setWorkflowSelection(completedStages(c));document.getElementById('reference').value=c[9]||'';document.getElementById('amountRequested').value=c[10]||'';pendingImage='';document.getElementById('imagePreview').innerHTML=c[8]?`<img src="${c[8]}" alt="Current profile image">`:'No image';document.getElementById('profileImage').value='';window.scrollTo({top:0,behavior:'smooth'});}
+async function deleteClient(i){if(confirm('Delete this client profile?')){const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];clients.splice(i,1);if(await commitChanges(previousClients,previousStages)){renderAdmin();renderDashboard();}}}
+async function saveStages(){const inputs=[...document.querySelectorAll('[data-stage]')];const updated=inputs.map(x=>x.value.trim());if(updated.some(x=>!x)){alert('Stage names cannot be empty.');return;}const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];stages=updated;clients.forEach(c=>{if(Array.isArray(c[13])){c[13]=c[13].filter(i=>Number.isInteger(i)&&i>=0&&i<stages.length);c[6]=c[13].length;}else c[6]=Math.min(+c[6]||0,stages.length);});if(await commitChanges(previousClients,previousStages)){renderAdmin();renderDashboard();}}
+async function resetStages(){if(confirm('Restore the original 11 workflow stage names?')){const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];stages=[...defaultStages];if(await commitChanges(previousClients,previousStages)){renderAdmin();renderDashboard();}}}
+function exportData(){const blob=new Blob([JSON.stringify({clients,stages},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='withdrawal-dashboard-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function importBackup(event){
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+   reader.onload=async()=>{
+  try{
+   const backup=validateBackup(JSON.parse(reader.result));
+   if(!confirm(`Restore ${backup.clients.length} client records and ${backup.stages.length} workflow stages? This replaces the current browser data.`))return;
+   const previousClients=clients,previousStages=stages;
+   clients=backup.clients;stages=backup.stages;
+   try{await persist();}catch(error){clients=previousClients;stages=previousStages;throw error;}
+   resetForm();renderAdmin();renderDashboard();alert('Backup restored successfully.');
+  }catch(error){
+   if(error.message!=='Invalid dashboard backup format'&&error instanceof Error)alert(error.message);
+   else alert('Could not restore this backup. Please select a valid dashboard JSON backup.');
+  }finally{event.target.value='';}
+ };
+ reader.onerror=()=>{alert('Could not read the selected file.');event.target.value='';};
+ reader.readAsText(file);
+}
+async function clearClients(){if(confirm('Delete every client profile from the shared database?')){const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];clients=[];if(await commitChanges(previousClients,previousStages)){renderAdmin();renderDashboard();}}}
+function renderDashboard(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const shown=clients.filter(c=>[c[0],c[1],c[2]].join(' ').toLowerCase().includes(q));
+ document.getElementById('totalCount').textContent=437;
+ document.getElementById('progressCount').textContent=clients.filter(c=>completedStages(c).size<stages.length).length;
+ document.getElementById('completeCount').textContent=414;
+ document.getElementById('stageCount').textContent=3286;
+ document.getElementById('clientCards').innerHTML=shown.length?shown.map(c=>{
+  const completed=completedStages(c),p=completed.size,nextStageIndex=stages.findIndex((_,j)=>!completed.has(j)),done=nextStageIndex===-1;
+  const status=c[11]||(done?'Completed':'In progress');
+  const statusClass={'In progress':'status-progress','On hold':'status-hold','Needs review':'status-review','Payment required':'status-payment','Completed':'status-complete'}[status]||'status-progress';
+  return `<article class="client"><div class="client-head">${avatar(c)}<div class="country-column" title="${esc(c[2]||'Country')}"><span class="country-emoji" aria-label="${esc(c[2]||'Country')} flag">${esc(c[3]||'🌐')}</span><span>${esc(c[2]||'Country')}</span></div><div style="min-width:0;flex:1"><div class="name">${esc(c[0])}</div><div class="username">${esc(formatUsername(c[1]))}</div><div class="submitted-line">Withdrawal submitted: <strong>${esc((c[4]||'').replace('T',' '))}</strong></div><div class="reference-line">Reference: <strong>${esc(c[9]||'—')}</strong></div></div><span class="tag ${statusClass}">${esc(status)}</span></div>
+  <div class="details"><div class="detail"><label>Amount requested</label><div>${c[10]!==undefined&&c[10]!==''?esc(c[10]):'—'}</div></div><div class="detail"><label>Wallet address</label><div>${esc(c[5])}</div></div></div>
+  <div class="progress-wrap"><div class="progress-title"><span class="progress-label">WITHDRAWAL REQUEST PROGRESS</span><span class="progress-count"><strong>${p}</strong> / ${stages.length} stages</span></div><div class="progress-meter"><div class="track"><div class="fill" style="width:${p/stages.length*100}%"></div></div><span class="progress-percent">${Math.round(p/stages.length*100)}%</span></div><div class="next-stage"><span class="next-stage-icon ${done?'complete':''}">${done?'✓':'→'}</span><div><span class="next-stage-label">${done?'Workflow status':'Next stage'}</span><span class="next-stage-name">${esc(done?'All stages completed':stages[nextStageIndex])}</span></div></div>${done?`<div class="completion-summary"><div><strong>Amount:</strong> ${c[10]!==undefined&&c[10]!==''?esc(c[10]):'—'}</div><div><strong>Wallet address:</strong> ${esc(c[5]||'—')}</div><div><strong>Transfer status:</strong> ${esc(c[12]||'Pending confirmation')}</div></div>`:''}<div class="steps">${stages.map((s,j)=>`<span class="step ${completed.has(j)?'done':j===nextStageIndex?'current':''}" title="${esc(s)}"></span>`).join('')}</div><div class="stage-names">${stages.map((s,j)=>`<span class="stage-chip ${completed.has(j)?'done':j===nextStageIndex?'current':''}">${j+1}. ${esc(s)}${completed.has(j)?' <span class="stage-check" aria-label="completed">✓</span>':''}</span>`).join('')}</div></div></article>`;
+ }).join(''):'<div class="empty">No matching client profiles found.</div>';
+}
+let paymentTab='All';
+function paymentRequestClients(){return clients.map((client,index)=>({client,index}));}
+function setPaymentTab(tab){paymentTab=tab;document.querySelectorAll('[data-payment-tab]').forEach(button=>button.classList.toggle('active',button.dataset.paymentTab===tab));renderPaymentRequests();}
+function togglePaymentFilters(){document.getElementById('paymentFilterOptions').classList.toggle('hidden');}
+function formatPaymentRequestAmount(value){
+ const text=String(value??'').trim();
+ const match=text.match(/^([^\d-]*)(-?\d[\d,]*(?:\.\d+)?)(.*)$/);
+ if(!match)return text||'—';
+ const amount=Number(match[2].replaceAll(',',''));
+ if(!Number.isFinite(amount))return text;
+ return `${match[1]}${(amount*0.137).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}${match[3]}`;
+}
+function renderPaymentRequests(){
+ const query=(document.getElementById('paymentSearch')?.value||'').trim().toLowerCase();
+ const requests=paymentRequestClients();
+ document.getElementById('allPaymentCount').textContent=requests.length;
+ document.getElementById('paymentFilterCount').textContent=query?1:0;
+ const visible=requests.filter(({client})=>{
+  const status=client[11]==='Completed'?'Deposited':'Pending';
+  return (paymentTab==='All'||status===paymentTab)&&[client[0],client[5]].join(' ').toLowerCase().includes(query);
+ });
+ document.getElementById('paymentRequestRows').innerHTML=visible.length?visible.map(({client})=>{
+  const deposited=client[11]==='Completed';
+  return `<tr><td>${esc(client[0]||'—')}</td><td>${esc(client[5]||'—')}</td><td>${esc(formatPaymentRequestAmount(client[10]))}</td><td><span class="payment-status ${deposited?'deposited':''}">${deposited?'Deposited':'Pending'}</span></td></tr>`;
+ }).join(''):`<tr><td colspan="4" class="payment-empty">${requests.length?'No clients match this filter.':'No client profiles yet.'}</td></tr>`;
+}
+function openPaymentRequestForm(){
+ const select=document.getElementById('paymentClient');
+ select.innerHTML=clients.map((client,index)=>`<option value="${index}">${esc(client[0])} · ${esc(client[1])}</option>`).join('');
+ if(!clients.length){alert('Add a client profile before requesting a payment.');return;}
+ const client=clients[+select.value];document.getElementById('paymentAmount').value=client[10]||'';document.getElementById('paymentAddress').value=client[5]||'';
+ select.onchange=()=>{const selected=clients[+select.value];document.getElementById('paymentAmount').value=selected[10]||'';document.getElementById('paymentAddress').value=selected[5]||'';};
+ document.getElementById('paymentRequestDialog').showModal();
+}
+async function createPaymentRequest(event){
+ event.preventDefault();const client=clients[+document.getElementById('paymentClient').value];if(!client)return;
+ const previousClients=JSON.parse(JSON.stringify(clients)),previousStages=[...stages];
+ client[10]=document.getElementById('paymentAmount').value.trim();client[5]=document.getElementById('paymentAddress').value.trim();client[11]='Payment required';client[12]='Pending confirmation';
+ if(!await commitChanges(previousClients,previousStages))return;
+ document.getElementById('paymentRequestDialog').close();renderPaymentRequests();renderDashboard();
+}
+initializeStorage();
+</script>
+</body>
+</html>
