@@ -1,15 +1,151 @@
-# Withdrawal Management Dashboard
+# Upstash Redis
 
-## Vercel shared storage setup
+`@upstash/redis` is an HTTP/REST based Redis client for typescript, built on top
+of [Upstash REST API](https://docs.upstash.com/features/restapi).
 
-The site uses Vercel Node functions under `api/` and Upstash Redis for shared persistence. The dashboard's read endpoint is public, so client details and wallet addresses in Redis are visible to anyone who can open the site. Admin writes require a password.
+[![Tests](https://github.com/upstash/upstash-redis/actions/workflows/tests.yaml/badge.svg)](https://github.com/upstash/upstash-redis/actions/workflows/tests.yaml)
+![npm (scoped)](https://img.shields.io/npm/v/@upstash/redis)
+![npm bundle size](https://img.shields.io/bundlephobia/minzip/@upstash/redis)
 
-1. Create an Upstash Redis database and connect it to the Vercel project (or add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables).
-2. Set `ADMIN_PASSWORD` to a unique password of at least 16 characters.
-3. Set `SESSION_SECRET` to a random secret of at least 32 characters. Generate one locally, for example with `openssl rand -base64 48`; do not commit it.
-4. Deploy the project. Set the environment variables for the Vercel environments you use, then redeploy.
-5. Open `/index.html#admin`, sign in, and use **Save to shared database** to publish the current backup. You can also use **Restore backup** while signed in; successful edits write through to Redis.
+> [!NOTE]  
+> **This project is in GA Stage.**
+>
+> The Upstash Professional Support fully covers this project. It receives regular updates, and bug fixes. The Upstash team is committed to maintaining and improving its functionality.
 
-The session is held in an HttpOnly, SameSite=Strict cookie and expires after eight hours. Sign-in is limited to eight failed attempts per IP per 15 minutes. Do not put Redis credentials or the admin password in HTML or browser code. Backups are limited to 4 MB; profile images stored as base64 count toward this limit.
+It is the only connectionless (HTTP based) Redis client and designed for:
 
-For private client or wallet information, this public-read setup is not appropriate. The dashboard and its API reads must also be protected before storing such data. If you also deploy `withdrawal-dashboard-backup.json` as a static seed file, anyone can download that file directly.
+- Serverless functions (AWS Lambda ...)
+- Cloudflare Workers (see
+  [the example](https://github.com/upstash/upstash-redis/tree/main/examples/cloudflare-workers))
+- Fastly Compute@Edge (see
+  [the example](https://github.com/upstash/upstash-redis/tree/main/examples/fastly))
+- Next.js, Jamstack ...
+- Client side web/mobile applications
+- WebAssembly
+- and other environments where HTTP is preferred over TCP.
+
+See
+[the list of APIs](https://upstash.com/docs/redis/overall/rediscompatibility)
+supported.
+
+## Quick Start
+
+### Install
+
+#### Node.js
+
+```bash
+npm install @upstash/redis
+```
+
+#### Deno
+
+```ts
+import { Redis } from "https://esm.sh/@upstash/redis";
+```
+
+### Create database
+
+Create a new redis database on [upstash](https://console.upstash.com/)
+
+## Basic Usage:
+
+```ts
+import { Redis } from "@upstash/redis"
+
+const redis = new Redis({
+  url: <UPSTASH_REDIS_REST_URL>,
+  token: <UPSTASH_REDIS_REST_TOKEN>,
+})
+
+// string
+await redis.set('key', 'value');
+let data = await redis.get('key');
+console.log(data)
+
+await redis.set('key3', 'value3', {ex: 1});
+
+// sorted set
+await redis.zadd('scores', { score: 1, member: 'team1' })
+data = await redis.zrange('scores', 0, 100 )
+console.log(data)
+
+// list
+await redis.lpush('elements', 'magnesium')
+data = await redis.lrange('elements', 0, 100 )
+console.log(data)
+
+// hash
+await redis.hset('people', {name: 'joe'})
+data = await redis.hget('people', 'name' )
+console.log(data)
+
+// sets
+await redis.sadd('animals', 'cat')
+data  = await redis.spop('animals', 1)
+console.log(data)
+```
+
+## Troubleshooting
+
+We have a
+[dedicated page](https://docs.upstash.com/redis/sdks/javascriptsdk/troubleshooting)
+for common problems. If you can't find a solution, please
+[open an issue](https://github.com/upstash/upstash-redis/issues/new).
+
+## Docs
+
+See [the documentation](https://upstash.com/docs/redis/sdks/ts/overview) for
+details.
+
+The npm package includes documentation in `node_modules/@upstash/redis/docs/`
+and TypeScript source in `node_modules/@upstash/redis/src/` for offline reference
+and coding agents. Start with `docs/overview.mdx`; the Redis implementation is
+in `src/pkg/redis.ts` and platform adapters are in `src/platforms/`.
+
+## Contributing
+
+### [Install Bun](https://bun.sh/docs/installation)
+
+### Database
+
+Create a new redis database on [upstash](https://console.upstash.com/) and copy
+the url and token
+
+### Running tests
+
+```sh
+bun run test
+```
+
+### Building
+
+```sh
+bun run build
+```
+
+### Telemetry
+
+This library sends anonymous telemetry data to help us improve your experience.
+We collect the following:
+
+- SDK version
+- Platform (Deno, Cloudflare, Vercel)
+- Runtime version (node@18.x)
+- Retry count of retried requests (to measure retry rates)
+
+You can opt out by setting the `UPSTASH_DISABLE_TELEMETRY` environment variable
+to any truthy value.
+
+```sh
+UPSTASH_DISABLE_TELEMETRY=1
+```
+
+Alternatively, you can pass `enableTelemetry: false` when initializing the Redis client:
+
+```ts
+const redis = new Redis({
+  // ...,
+  enableTelemetry: false,
+});
+```
